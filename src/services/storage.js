@@ -98,4 +98,31 @@ export const limpiarTodo = () => {
   borrarUsuario();
   borrarProgreso();
   guardarAreaActiva(null);
+  borrarTipoJugador(); // Limpiar también el tipo de jugador
+};
+
+// --- GESTIÓN DEL TIPO DE JUGADOR ---
+export const guardarTipoJugador = (tipo) => {
+  try {
+    localStorage.setItem('bioterritorio_tipo_jugador', tipo);
+  } catch (error) {
+    console.error('Error al guardar el tipo de jugador:', error);
+  }
+};
+
+export const leerTipoJugador = () => {
+  try {
+    return localStorage.getItem('bioterritorio_tipo_jugador') || 'viajero'; // Por defecto 'viajero'
+  } catch (error) {
+    console.error('Error al leer el tipo de jugador:', error);
+    return 'viajero';
+  }
+};
+
+export const borrarTipoJugador = () => {
+  try {
+    localStorage.removeItem('bioterritorio_tipo_jugador');
+  } catch (error) {
+    console.error('Error al borrar el tipo de jugador:', error);
+  }
 };

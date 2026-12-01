@@ -22,7 +22,7 @@ const videosAreas = {
   'el-gigante': 'https://www.youtube.com/embed/h9XgOYgO-2c?si=oE2HQf4BQN8M1sF8',
 };
 
-const preguntasPorArea = {
+const preguntasViajero = {
   'los-nevados': [
     { 
       pregunta: "¿Qué ecosistema es el más representativo del PNN Los Nevados?", 
@@ -57,7 +57,7 @@ const preguntasPorArea = {
   ]
 };
 
-const preguntasGenerales = [
+const preguntasGeneralesViajero = [
   { 
     pregunta: "¿Qué instrumento técnico rige la administración de esta área?", 
     opciones: ["El Plan de Ordenamiento Territorial (POT)", "El Plan de Manejo Ambiental (PMA)", "El Plan de Desarrollo Departamental", "El Código de Policía"], 
@@ -90,7 +90,75 @@ const preguntasGenerales = [
   }
 ];
 
-export default function AreaDetail({ area, onBack, onComplete, isCompleted }) {
+const preguntasCronista = {
+  'los-nevados': [
+    { 
+      pregunta: "Bajo el Decreto 2372 de 2010, ¿cuál es el objetivo de la zonificación en el PNN Los Nevados?", 
+      opciones: ["Permitir la minería en zonas de recuperación", "Garantizar la preservación de ecosistemas y la regulación hídrica", "Fomentar la expansión agrícola en páramo", "Facilitar la construcción vial"], 
+      correcta: 1,
+      pista: "El parque protege el agua que abastece a millones de personas."
+    },
+    { 
+      pregunta: "El Plan de Manejo Ambiental (PMA) incluye zonas intangibles. ¿Qué significa esto?", 
+      opciones: ["Que se pueden construir hoteles", "Que están prohibidas las actividades humanas (excepto investigación)", "Que solo se permite ecoturismo masivo", "Que son áreas para extracción de recursos"], 
+      correcta: 1,
+      pista: "Son áreas de máxima protección."
+    },
+    { 
+      pregunta: "¿Qué figura de gobernanza articula el PNN con los municipios de Caldas?", 
+      opciones: ["El SIDAP Caldas liderado por Corpocaldas", "El Ministerio de Hacienda", "La Secretaría de Tránsito", "El Ejército Nacional"], 
+      correcta: 0,
+      pista: "Es el sistema departamental de áreas protegidas."
+    },
+    { 
+      pregunta: "En el PMA, ¿cómo se maneja el conflicto por la expansión de la frontera agrícola?",
+      opciones: ["Desalojando de inmediato", "Ignorando el problema", "Con sistemas productivos sostenibles y acuerdos de conservación", "Permitiendo la tala total"],
+      correcta: 2,
+      pista: "Se buscan soluciones negociadas y sostenibles."
+    },
+    {
+      pregunta: "¿Cuál es el mecanismo legal para la participación comunitaria en el parque?",
+      opciones: ["Comités Técnicos Asesores y participación ciudadana", "Pagando una cuota mensual", "Eligiendo al director por voto popular", "No hay mecanismos"],
+      correcta: 0,
+      pista: "La ley prevé instancias de participación."
+    }
+  ]
+};
+
+const preguntasGeneralesCronista = [
+  { 
+    pregunta: "¿Cómo se articula el SIDAP con los instrumentos de planificación como el POT?", 
+    opciones: ["No se articulan", "El SIDAP define las áreas y los POT acogen estas determinaciones", "El POT puede modificar los límites de un PNN", "Solo aplican en zonas urbanas"], 
+    correcta: 1,
+    pista: "Los planes de ordenamiento deben respetar las áreas protegidas."
+  },
+  { 
+    pregunta: "¿Qué establece el Decreto 1076 de 2015 respecto a las áreas protegidas?", 
+    opciones: ["Permite la minería en páramos", "Reglamenta el Sistema Nacional de Áreas Protegidas (SINAP)", "Elimina las reservas forestales", "Crea el Ministerio de Turismo"], 
+    correcta: 1,
+    pista: "Es el decreto único reglamentario del sector ambiente."
+  },
+  { 
+    pregunta: "¿Qué es la zonificación ambiental en un Plan de Manejo?", 
+    opciones: ["Un mapa turístico", "La división del área en zonas con diferentes usos y restricciones", "Un listado de especies", "Un presupuesto"], 
+    correcta: 1,
+    pista: "Define qué se puede hacer en cada sector del área."
+  },
+  { 
+    pregunta: "¿Cuál es el rol de Corpocaldas como autoridad ambiental regional?", 
+    opciones: ["Administrar justicia", "Ejecutar políticas ambientales y otorgar licencias", "Construir carreteras", "Administrar hospitales"], 
+    correcta: 1,
+    pista: "Es la máxima autoridad ambiental en el departamento."
+  },
+  { 
+    pregunta: "¿Qué son los servicios ecosistémicos?", 
+    opciones: ["Los beneficios que obtenemos de la naturaleza", "Los servicios públicos domiciliarios", "Los impuestos ambientales", "Los turistas"], 
+    correcta: 0,
+    pista: "Ejemplo: el agua, la polinización, la regulación del clima."
+  }
+];
+
+export default function AreaDetail({ area, onBack, onComplete, isCompleted, tipoJugador }) {
   const videoUrl = videosAreas[area.id] || 'https://www.youtube.com/embed/8K7w5m5b6c0'; 
   
   const [isQuizOpen, setIsQuizOpen] = useState(false);
@@ -106,7 +174,14 @@ export default function AreaDetail({ area, onBack, onComplete, isCompleted }) {
   
   const [estadoJuego, setEstadoJuego] = useState('jugando'); 
 
-  const preguntas = preguntasPorArea[area.id] || preguntasGenerales;
+  let preguntas = [];
+  
+  if (tipoJugador === 'cronista') {
+    preguntas = preguntasCronista[area.id] || preguntasGeneralesCronista;
+  } else {
+    // Aquí usamos el nombre corregido
+    preguntas = preguntasViajero[area.id] || preguntasGeneralesViajero; 
+  }
   const preguntaActual = preguntas[indicePregunta];
 
   const [opcionesMezcladas, setOpcionesMezcladas] = useState([]);

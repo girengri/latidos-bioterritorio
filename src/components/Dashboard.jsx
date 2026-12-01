@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle, Map, TreePine, Shield, Droplets, X, ArrowRight, HelpCircle, Trophy, Heart, Clock, Lightbulb, QrCode, AlertTriangle } from 'lucide-react';
+import { CheckCircle, Map, TreePine, Shield, Droplets, X, ArrowRight, HelpCircle, Trophy, Heart, Clock, Lightbulb, QrCode, AlertTriangle, Compass, Glasses } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import confetti from 'canvas-confetti'; 
 import MapaCaldas from './MapaCaldas';
 import { areas } from '../data/areas';
 
-export default function Dashboard({ usuario, areasCompletadas, onSelectArea, onReset }) {
+export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSelectArea, onReset }) {
   const [categoriaAbierta, setCategoriaAbierta] = useState(null);
   const [mostrarInstrucciones, setMostrarInstrucciones] = useState(false);
   const [mostrarQR, setMostrarQR] = useState(false);
@@ -60,7 +60,13 @@ export default function Dashboard({ usuario, areasCompletadas, onSelectArea, onR
           {/* Flex-col en móvil, flex-row en PC */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold mb-1">Hola, {usuario} 👋</h1>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 mb-1">
+                <h1 className="text-2xl sm:text-3xl font-bold">Hola, {usuario} 👋</h1>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm border ${tipoJugador == 'cronista' ? 'bg-[#E9C46A]/20 text-[#E9C46A] border-[#E9C46A]/50' : 'bg-[#2D6A4F]/40 text-green-200 border-[#2D6A4F]'}`}>
+                  {tipoJugador == 'cronista' ? <Glasses className="w-3.5 h-3.5" /> : <Compass className="w-3.5 h-3.5" />}
+                  {tipoJugador == 'cronista' ? 'Cronista' : 'Viajero'}
+                </span>
+              </div>
               <p className="text-[#E9C46A] text-sm sm:text-base">Gestor del Bioterritorio - Progreso: {areasCompletadas.length} de 19 áreas</p>
             </div>
             <div className="flex items-center justify-between w-full sm:w-auto gap-4">

@@ -13,8 +13,9 @@ import AreaDetail from './components/AreaDetail';
 import { areas } from './data/areas';
 import { 
   guardarUsuario, leerUsuario, 
-  guardarProgreso, leerProgreso, 
-  limpiarTodo 
+  guardarProgreso, leerProgreso,
+  leerTipoJugador, limpiarTodo, 
+  guardarTipoJugador
 } from './services/storage';
 
 import audioNaturaleza from './assets/audio/naturaleza.mp3'; 
@@ -27,14 +28,17 @@ export default function App() {
   const [areasCompletadas, setAreasCompletadas] = useState([]);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const [tipoJugador, setTipoJugador] = useState('viajero');
 
   // 1. Cargar datos persistentes al iniciar
   useEffect(() => {
     const savedUser = leerUsuario();
     const savedProgress = leerProgreso();
+    const savedTipo = leerTipoJugador();
 
     if (savedUser) setUsuario(savedUser);
     if (savedProgress) setAreasCompletadas(savedProgress);
+    if (savedTipo) setTipoJugador(savedTipo);
   }, []);
 
   // 2. Control Maestro del Audio
@@ -68,9 +72,11 @@ export default function App() {
     navigate('/auth'); // Navega
   };
   
-  const handleLogin = (nombre) => {
+  const handleLogin = (nombre, tipo) => {
     setUsuario(nombre);
-    guardarUsuario(nombre); // Guarda en storage
+    setTipoJugador(tipo);
+    guardarUsuario(nombre); 
+    guardarTipoJugador(tipo); // <- NUEVO: guarda si es viajero o cronista
     navigate('/dashboard');
   };
 
@@ -87,6 +93,7 @@ export default function App() {
     setUsuario('');
     setAreasCompletadas([]);
     setIsPlaying(false);
+    setTipoJugador(''); 
     navigate('/'); // Devuelve al splash
   };
 
@@ -98,7 +105,8 @@ export default function App() {
     if (!area) return <div className="text-white text-center mt-20">Área no encontrada</div>;
 
     return (
-      <AreaDetail 
+      <AreaDetail
+        tipoJugador={tipoJugador} 
         area={area} 
         onBack={() => navigate('/dashboard')} 
         onComplete={handleCompletarArea}
@@ -145,7 +153,8 @@ export default function App() {
           <Route path="/dashboard" element={
             <motion.div initial={{ opacity: 0, x: 100 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -100 }} transition={{ duration: 0.5 }}>
               <Dashboard 
-                usuario={usuario} 
+                usuario={usuario}
+                tipoJugador={tipoJugador} 
                 areasCompletadas={areasCompletadas}
                 onSelectArea={(area) => navigate(`/area/${area.id}`)}
                 onReset={handleReset}
@@ -155,7 +164,7 @@ export default function App() {
           
           <Route path="/area/:id" element={
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} transition={{ duration: 0.5 }}>
-              <AreaDetailWrapper />
+              <AreaDetailWrapper  tipoJugador={tipoJugador} />
             </motion.div>
           } />
         </Routes>
