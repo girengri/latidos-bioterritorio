@@ -99,6 +99,7 @@ export const limpiarTodo = () => {
   borrarProgreso();
   guardarAreaActiva(null);
   borrarTipoJugador(); // Limpiar también el tipo de jugador
+  localStorage.removeItem('bioterritorio_instrucciones_vistas');
 };
 
 // --- GESTIÓN DEL TIPO DE JUGADOR ---

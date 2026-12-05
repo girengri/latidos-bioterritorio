@@ -43,6 +43,17 @@ export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSe
     }
   }, [areasCompletadas, yaSeMostroVictoria]);
 
+   useEffect(() => {
+    const hasSeenInstructions = localStorage.getItem('bioterritorio_instrucciones_vistas');
+    
+    if (!hasSeenInstructions) {
+      // Abrimos el modal
+      setMostrarInstrucciones(true);
+      // Guardamos en memoria que ya lo vio, para que no salga cada vez que entre
+      localStorage.setItem('bioterritorio_instrucciones_vistas', 'true');
+    }
+  }, []);
+
   const confirmarReset = () => {
     setMostrarReset(false);
     setYaSeMostroVictoria(false);
