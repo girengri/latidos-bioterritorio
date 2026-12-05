@@ -43,14 +43,18 @@ export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSe
     }
   }, [areasCompletadas, yaSeMostroVictoria]);
 
-   useEffect(() => {
+  useEffect(() => {
     const hasSeenInstructions = localStorage.getItem('bioterritorio_instrucciones_vistas');
     
     if (!hasSeenInstructions) {
-      // Abrimos el modal
-      setMostrarInstrucciones(true);
-      // Guardamos en memoria que ya lo vio, para que no salga cada vez que entre
-      localStorage.setItem('bioterritorio_instrucciones_vistas', 'true');
+      // Usamos un temporizador de 800ms (0.8 segundos)
+      const timer = setTimeout(() => {
+        setMostrarInstrucciones(true);
+        localStorage.setItem('bioterritorio_instrucciones_vistas', 'true');
+      }, 700);
+
+      // Limpiamos el temporizador si el componente se desmonta antes
+      return () => clearTimeout(timer);
     }
   }, []);
 
@@ -236,7 +240,7 @@ export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSe
               initial={{ opacity: 0, y: -150, scale: 0.9 }} 
               animate={{ opacity: 1, y: 0, scale: 1 }} 
               exit={{ opacity: 0, y: -150, scale: 0.9 }} 
-              transition={{ type: "spring", stiffness: 300, damping: 25, duration: 0.6 }}
+              transition={{ type: "tween", duration: 1.5, ease: "easeOut" }}
               className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]"
             >
               <div className="bg-[#1B4332] p-4 sm:p-6 text-white flex justify-between items-center shrink-0">
