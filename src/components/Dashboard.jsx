@@ -220,10 +220,25 @@ export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSe
       <AnimatePresence>
         {mostrarInstrucciones && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMostrarInstrucciones(false)} className="absolute inset-0 bg-black/70 backdrop-blur-md cursor-pointer"></motion.div>
             
-            {/* max-h-[90vh] y flex-col para que quepa en celular */}
-            <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 20 }} className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]">
+            {/* 1. Fondo oscuro con transición suave */}
+            <motion.div 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }} 
+              transition={{ duration: 0.3 }}
+              onClick={() => setMostrarInstrucciones(false)} 
+              className="absolute inset-0 bg-black/70 backdrop-blur-md cursor-pointer"
+            ></motion.div>
+            
+            {/* 2. Contenedor del Modal con caída desde arriba (y: -150) y efecto rebote */}
+            <motion.div 
+              initial={{ opacity: 0, y: -150, scale: 0.9 }} 
+              animate={{ opacity: 1, y: 0, scale: 1 }} 
+              exit={{ opacity: 0, y: -150, scale: 0.9 }} 
+              transition={{ type: "spring", stiffness: 300, damping: 25, duration: 0.6 }}
+              className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]"
+            >
               <div className="bg-[#1B4332] p-4 sm:p-6 text-white flex justify-between items-center shrink-0">
                 <div className="flex items-center gap-3">
                   <HelpCircle className="w-6 h-6 sm:w-8 sm:h-8 text-[#E9C46A]" />
@@ -274,7 +289,7 @@ export default function Dashboard({ usuario, tipoJugador, areasCompletadas, onSe
           </div>
         )}
       </AnimatePresence>
-
+      
       {/* MODAL DE CÓDIGO QR */}
       <AnimatePresence>
         {mostrarQR && (
