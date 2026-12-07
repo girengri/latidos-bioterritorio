@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, PlayCircle, FileText, CheckCircle, Lock, X, Trophy, RotateCcw, XCircle, Heart, Clock, HelpCircle, Lightbulb, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+import { useNavigate } from 'react-router-dom';
+import { leerUsuario } from '../services/storage';
+
 const videosAreas = {
   'los-nevados': 'https://www.youtube.com/embed/tr44_1VlpbI?si=quSA4rJpkNCNwXwv',
   'selva-florencia': 'https://www.youtube.com/embed/CC3FZ9pERrA?si=pKmg7z41uryI-qkQ',
@@ -172,7 +175,10 @@ export default function AreaDetail({ area, onBack, onComplete, isCompleted, tipo
   const [pistaVisible, setPistaVisible] = useState(false);
   const [comodines, setComodines] = useState({ cincuenta: true, pista: true });
   
-  const [estadoJuego, setEstadoJuego] = useState('jugando'); 
+  const [estadoJuego, setEstadoJuego] = useState('jugando');
+  
+  const navigate = useNavigate();
+  const hayUsuario = !!leerUsuario(); // Devuelve true si hay nombre guardado, false si no
 
   let preguntas = [];
   
@@ -339,20 +345,45 @@ export default function AreaDetail({ area, onBack, onComplete, isCompleted, tipo
             ))}
           </div>
 
+
           {/* Botón de Juego */}
           <div className="text-center bg-black/60 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
             <h3 className="text-2xl font-bold mb-4 text-white">¿Listo para administrar esta área?</h3>
+            
             {isCompleted ? (
+              // SI YA ESTÁ COMPLETADA: Muestra la insignia
               <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center">
-                <p className="text-green-400 font-semibold mb-6 flex items-center justify-center gap-2"><CheckCircle className="w-6 h-6" /> ¡Has obtenido la insignia de este territorio!</p>
-                <button disabled className="bg-green-600/20 text-green-400 border border-green-500/50 px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2 cursor-not-allowed"><CheckCircle className="w-5 h-5" /> Área Completada</button>
+                <p className="text-green-400 font-semibold mb-6 flex items-center justify-center gap-2">
+                  <CheckCircle className="w-6 h-6" /> ¡Has obtenido la insignia de este territorio!
+                </p>
+                <button disabled className="bg-green-600/20 text-green-400 border border-green-500/50 px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2 cursor-not-allowed">
+                  <CheckCircle className="w-5 h-5" /> Área Completada
+                </button>
               </motion.div>
             ) : (
+              // SI NO ESTÁ COMPLETADA: Validamos si hay usuario
               <>
                 <p className="text-gray-300 mb-6">Demuestra que conoces el Plan de Manejo superando el desafío técnico.</p>
-                <button onClick={() => setIsQuizOpen(true)} className="text-white px-8 py-4 rounded-full font-bold text-lg hover:brightness-110 transition-all shadow-lg flex items-center gap-2 mx-auto cursor-pointer" style={{ backgroundColor: area.color }}>
-                  <Lock className="w-5 h-5" /> Iniciar Desafío para Completar
-                </button>
+                
+                {hayUsuario ? (
+                  // SI HAY USUARIO: Muestra el botón para jugar
+                  <button onClick={() => setIsQuizOpen(true)} className="text-white px-8 py-4 rounded-full font-bold text-lg hover:brightness-110 transition-all shadow-lg flex items-center gap-2 mx-auto cursor-pointer" style={{ backgroundColor: area.color }}>
+                    <Lock className="w-5 h-5" /> Iniciar Desafío para Completar
+                  </button>
+                ) : (
+                  // SI NO HAY USUARIO: Muestra la invitación a registrarse
+                  <div className="bg-yellow-500/10 border border-yellow-500/30 p-5 rounded-2xl flex flex-col items-center max-w-md mx-auto">
+                    <p className="text-yellow-500 font-bold mb-3 text-sm text-center">
+                      Debes registrarte para poder jugar y obtener esta insignia.
+                    </p>
+                    <button 
+                      onClick={() => navigate('/auth')} 
+                      className="text-[#1B4332] bg-[#E9C46A] px-8 py-3 rounded-full font-bold text-base hover:bg-yellow-400 transition-all shadow-lg cursor-pointer"
+                    >
+                      Registrarme para Jugar
+                    </button>
+                  </div>
+                )}
               </>
             )}
           </div>

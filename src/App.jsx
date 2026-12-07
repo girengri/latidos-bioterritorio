@@ -20,6 +20,8 @@ import {
 
 import audioNaturaleza from './assets/audio/naturaleza.mp3'; 
 
+import ProtectedRoute from './components/ProtectedRoute';
+
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation(); // Para saber en qué ruta estamos
@@ -138,6 +140,8 @@ export default function App() {
       {/* ENRUTADOR CON ANIMACIONES */}
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
+          
+          {/* --- RUTAS PÚBLICAS --- */}
           <Route path="/" element={
             <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }} transition={{ duration: 1.5 }}>
               <SplashScreen onEnter={handleEnter} />
@@ -150,23 +154,28 @@ export default function App() {
             </motion.div>
           } />
           
-          <Route path="/dashboard" element={
-            <motion.div initial={{ opacity: 0, x: 100 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -100 }} transition={{ duration: 0.5 }}>
-              <Dashboard 
-                usuario={usuario}
-                tipoJugador={tipoJugador} 
-                areasCompletadas={areasCompletadas}
-                onSelectArea={(area) => navigate(`/area/${area.id}`)}
-                onReset={handleReset}
-              />
-            </motion.div>
-          } />
-          
+          {/* El AreaDetail es PÚBLICO (Vitrina) */}
           <Route path="/area/:id" element={
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} transition={{ duration: 0.5 }}>
-              <AreaDetailWrapper  tipoJugador={tipoJugador} />
+              <AreaDetailWrapper tipoJugador={tipoJugador} />
             </motion.div>
           } />
+
+          {/* --- RUTAS PROTEGIDAS (Requieren estar registrado) --- */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={
+              <motion.div initial={{ opacity: 0, x: 100 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -100 }} transition={{ duration: 0.5 }}>
+                <Dashboard 
+                  usuario={usuario}
+                  tipoJugador={tipoJugador} 
+                  areasCompletadas={areasCompletadas}
+                  onSelectArea={(area) => navigate(`/area/${area.id}`)}
+                  onReset={handleReset}
+                />
+              </motion.div>
+            } />
+          </Route>
+
         </Routes>
       </AnimatePresence>
     </>
