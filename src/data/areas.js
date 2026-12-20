@@ -17,8 +17,10 @@ import cuco from '../assets/especies/cuco.jpg';
 import laurel from '../assets/especies/laurel.jpg';
 import cusumbo from '../assets/especies/cusumbo.jpg';
 import yarumo from '../assets/especies/yarumo.jpg';
-import ardillaRoja from '../assets/especies/ardilla.jpg';
-import chauna from '../assets/especies/chauna.jpg';
+
+import titiGris from '../assets/especies/titi-gris.jpg';
+import tortugaHicotea from '../assets/especies/tortugaHicotea.jpg';
+
 import serpienteLomo from '../assets/especies/serpiente-lomo.jpg';
 import bienparado from '../assets/especies/bienparado.jpg';
 
@@ -228,8 +230,8 @@ export const areas = [
     imagenFondo: guarinocito,
     documentoPMA: "https://corpocaldasmzls1-my.sharepoint.com/:f:/g/personal/documentosweb_corpocaldas_gov_co/EpmOyPs8lAhIvBJKVglGO2QBpsAHxccInzW5FVBoqOTRPw?e=s4GcEb",
     especies: [
-      { nombre: 'Chauna Chavaria', tipo: 'fauna', imagen: chauna, dato: 'Ave grande de canto potente.' },
-      { nombre: 'Ardilla Roja', tipo: 'fauna', imagen: ardillaRoja, dato: 'Mamífero omnívoro de la región.' },
+      { nombre: 'Titi Gris', tipo: 'fauna', imagen: titiGris, dato: 'Primate de la región.' },
+      { nombre: 'Tortuga Hicotea', tipo: 'fauna', imagen: tortugaHicotea, dato: 'Tortuga de agua dulce de la región.' },
     ],
   },
   // 14. DMI Laguna de San Diego

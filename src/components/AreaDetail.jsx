@@ -78,7 +78,7 @@ const preguntasViajero = {
       pista: "La tortuga es un animal silvestre y no debe ser manipulada."
     },
     { 
-      pregunta: ". En el salón comunal van a pintar un mural sobre la pesca de Guarinocito. ¿Qué pez escogerías para contar una historia de la charca?",
+      pregunta: "En el salón comunal van a pintar un mural sobre la pesca de Guarinocito. ¿Qué pez escogerías para contar una historia de la charca?",
       opciones: ["El pez payaso", "El atún", "El pez globo", "El bocachico"],
       correcta: 3,
       pista: "Pez de agua dulce que vive en la charca y es importante para la comunidad."
@@ -161,7 +161,7 @@ const preguntasCronista = {
   'guarinocito': [
     { 
       pregunta: "En una reunión, varias familias cuentan que cada vez sacan menos peces. ¿Qué acuerdo ayudaría a que siga habiendo pesca?", 
-      opciones: ["Pescar todos en el punto donde todavía quedan más peces", "Poner más redes para sacar lo mismo que antes", "Fomentar la expansión agrícola en páramo", "Dejar crecer a los peces pequeños antes de capturarlos", "Dejar de pescar por un tiempo"], 
+      opciones: ["Pescar todos en el punto donde todavía quedan más peces", "Poner más redes para sacar lo mismo que antes", "Dejar crecer a los peces pequeños antes de capturarlos", "Dejar de pescar por un tiempo"], 
       correcta: 2,
       pista: "Ponerse de acuerdo hoy ayuda a que mañana siga habiendo pesca."
     },
@@ -172,7 +172,7 @@ const preguntasCronista = {
       pista: "El buchón crece sobre el agua; al avanzar, se ve menos agua libre."
     },
     { 
-      pregunta: "Si seguimos el caño que sale de charca, a que rio llegamos?", 
+      pregunta: "Si seguimos el caño que sale de la charca, a que rio llegamos?", 
       opciones: ["Rio Cauca", "Rio Magdalena", "Rio Bogota", "Rio Guatapuri"], 
       correcta: 1,
       pista: "Es el río principal que recorre el departamento de Caldas."
