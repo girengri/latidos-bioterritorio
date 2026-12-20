@@ -57,6 +57,38 @@ const preguntasViajero = {
       correcta: 1,
       pista: "Es la entidad del gobierno nacional encargada de los parques."
     }
+  ],
+  'guarinocito': [
+    { 
+      pregunta: "Si te asomas a la charca, ¿qué pareja de animales representa mejor lo que vive allí?", 
+      opciones: ["Bocachico y tortuga de río", "Cóndor y oso de anteojos", "Trucha y tortuga marina", "Foca y oso polar"], 
+      correcta: 0,
+      pista: "La charca es el hogar de distintos animales que les gusta el clima calido."
+    },
+    { 
+      pregunta: "Durante un aguacero, ves que el agua corre llevándose bolsas y botellas hacia la charca. ¿Qué acuerdo ayudaría a evitar que vuelva a pasar?", 
+      opciones: ["Dejar la basura junto al caño para recogerla cuando pare de llover", "Guardar la basura tapada y lejos del paso del agua hasta poder sacarla", "Limpiar solo donde se reúnen los visitantes", "Dejar que la basura se vaya con el agua y recogerla después"], 
+      correcta: 1,
+      pista: "Guardar la basura lejos del agua evita que contamine la charca."
+    },
+    { 
+      pregunta: "Vas con un vecino por la orilla y ven una tortuga al sol. Quieren mirarla mejor. ¿Qué hacen?", 
+      opciones: ["Le tiran un pedacito de comida para que se acerque", "La miran desde donde están, sin tocarla", "La ponen en el agua para que no se quede al sol", "La agarran para llevarla a su casa y cuidarla"], 
+      correcta: 1,
+      pista: "La tortuga es un animal silvestre y no debe ser manipulada."
+    },
+    { 
+      pregunta: ". En el salón comunal van a pintar un mural sobre la pesca de Guarinocito. ¿Qué pez escogerías para contar una historia de la charca?",
+      opciones: ["El pez payaso", "El atún", "El pez globo", "El bocachico"],
+      correcta: 3,
+      pista: "Pez de agua dulce que vive en la charca y es importante para la comunidad."
+    },
+    {
+      pregunta: "Si observas con calma las orillas de la charca, porque las garzas y otras aves acuaticas se quedan tanto tiempo allí? ",
+      opciones: ["Porque encuentran peces, insectos y refugio entre las plantas", "Porque solo vienen a buscar sombra en los arboles grandes", "Porque huyen del rio magdalena para vivir en zonas secas", "Porque les gusta el ruido de los visitantes"],
+      correcta: 0,
+      pista: "Las orillas con vegetacion son la despensa de las aves"
+    }
   ]
 };
 
@@ -124,6 +156,38 @@ const preguntasCronista = {
       opciones: ["Comités Técnicos Asesores y participación ciudadana", "Pagando una cuota mensual", "Eligiendo al director por voto popular", "No hay mecanismos"],
       correcta: 0,
       pista: "La ley prevé instancias de participación."
+    }
+  ],
+  'guarinocito': [
+    { 
+      pregunta: "En una reunión, varias familias cuentan que cada vez sacan menos peces. ¿Qué acuerdo ayudaría a que siga habiendo pesca?", 
+      opciones: ["Pescar todos en el punto donde todavía quedan más peces", "Poner más redes para sacar lo mismo que antes", "Fomentar la expansión agrícola en páramo", "Dejar crecer a los peces pequeños antes de capturarlos", "Dejar de pescar por un tiempo"], 
+      correcta: 2,
+      pista: "Ponerse de acuerdo hoy ayuda a que mañana siga habiendo pesca."
+    },
+    { 
+      pregunta: "Después de un aguacero, alguien dice: «Otra vez el buchón avanzó». ¿Qué cambio se puede notar desde la orilla?", 
+      opciones: ["Se ve menos agua porque las hojas de la planta cubren la superficie", "Se ve más agua porque el buchón la empuja hacia el centro", "El agua se ve igual porque el buchón queda en el fondo", "El agua se desplaza hacia la orilla porque el buchón la absorbe"], 
+      correcta: 0,
+      pista: "El buchón crece sobre el agua; al avanzar, se ve menos agua libre."
+    },
+    { 
+      pregunta: "Si seguimos el caño que sale de charca, a que rio llegamos?", 
+      opciones: ["Rio Cauca", "Rio Magdalena", "Rio Bogota", "Rio Guatapuri"], 
+      correcta: 1,
+      pista: "Es el río principal que recorre el departamento de Caldas."
+    },
+    { 
+      pregunta: "Estás caminando cerca a la orilla de la charca y de pronto ves un caimán tomando el sol. ¿Qué es lo más seguro y respetuoso que debes hacer?",
+      opciones: ["Acercarte despacio para tocarlo o darle comida", "Lanzarle piedras o palos para que se vaya rápido", "Mantener la distancia, no alimentarlo ni molestarlo, y retirarte despacio por donde llegaste", "Meterte al agua por otro lado para verlo más de cerca"],
+      correcta: 2,
+      pista: "El caimán es un animal silvestre y puede ser peligroso si se siente amenazado."
+    },
+    {
+      pregunta: "Estás en la charca de Guarinocito y de pronto ves un grupo de titíes grises moviéndose entre los árboles. ¿Qué es lo mejor que puedes hacer?",
+      opciones: ["Acercarte mucho y ofrecerles comida para que se acerquen", "Intentar atrapar uno para llevarlo a casa como mascota", "Observarlos en silencio desde lejos, sin alimentarlos ni molestarlos, y disfrutar del avistamiento", "Hacer ruido para que se vayan y no te roben la comida"],
+      correcta: 2,
+      pista: "Los titíes grises son animales silvestres que prefieren mantenerse a una distancia segura."
     }
   ]
 };
